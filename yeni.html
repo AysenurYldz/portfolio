@@ -14,13 +14,13 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235E9396'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EAY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f4f3ef; --card:#ffffff; --card2:#fbfaf7; --ink:#15171c; --mute:#6b6f78; --line:#e6e3dc;
   --acc:#5E9396; --acc-soft:#e3efef; --sky:#dbe8f0; --peach:#f6d9cf; --sage:#e3ecdf; --ok:#2fb36d;
   --shadow:0 1px 2px rgba(21,23,28,.04),0 8px 24px -12px rgba(21,23,28,.12);
-  --r:28px; --gap:14px; --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:28px; --gap:14px; --font:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--display:"Outfit","DM Sans",system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
@@ -86,8 +86,8 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .b-intro p{margin:0;color:var(--mute);font-size:16px;max-width:34em}
 .b-intro h1 .rot{display:grid;overflow:hidden;height:1.2em;margin:.02em 0 -.08em;color:var(--acc)}
 .rot>span{justify-self:start;align-self:start;}
-.rot>span{grid-area:1/1;transform:translateY(110%);transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
-.rot>span.on{transform:none}.rot>span.out{transform:translateY(-110%)}
+.rot>span{grid-area:1/1;transform:translateY(150%);transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+.rot>span.on{transform:none}.rot>span.out{transform:translateY(-150%)}
 .b-photo{grid-row:span 2;padding:0;min-height:360px}
 .b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 5s linear}
 .b-photo img.on{opacity:1;transform:scale(1)}
@@ -193,9 +193,10 @@ section{scroll-margin-top:80px}
 .cert small{margin-bottom:12px!important}
 
 /* path + stack */
-.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
-.stk{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-.stk .sg h4{margin:0 0 10px!important}
+.split{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.stk{display:flex;flex-direction:column;gap:18px}
+.stk .sg h4{margin:0 0 8px!important}
+.stk .chip{font-size:12px;padding:4px 9px}
 @media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;padding:0 0 22px 26px}
@@ -224,7 +225,16 @@ section{scroll-margin-top:80px}
 .c-links small{display:block;font-weight:500;color:var(--mute);font-size:13px}
 @media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
 footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:40px 0 34px;color:var(--mute);font-size:13px}
-footer .cat{width:30px;fill:currentColor;vertical-align:middle}
+footer{align-items:flex-end}
+footer .cat{width:150px;height:auto;display:block}
+.cat .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.cat .tail{transform-box:fill-box;transform-origin:0% 60%;animation:wag 2.6s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
+.cat .paw1{animation:tap .9s ease-in-out infinite}.cat .paw2{animation:tap .9s ease-in-out .45s infinite}
+@keyframes tap{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.cat .steam{animation:steam 2.4s ease-in-out infinite}
+@keyframes steam{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
@@ -239,6 +249,11 @@ dialog.lb .bar button{padding:8px 14px;border-radius:999px;background:rgba(255,2
 dialog.lb .mid{display:grid;min-height:0}
 dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:14px;min-height:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+h1,h2,h3,.b-now strong,.b-edu strong,.b-award .big,.tl strong,.award .typo b,.c-main h2,.nav .me{font-family:var(--display)}
+.b-intro h1{font-weight:700;letter-spacing:-.03em}
+.sh h2{font-weight:700;letter-spacing:-.025em}
+.card h3{font-weight:600;letter-spacing:-.01em}
+.c-main h2{font-weight:700}
 </style>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
@@ -421,12 +436,13 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       </ul>
     </div>
     <div class="card stk rv" style="--d:.08s">
-      <div class="sg"><h4><span class="en">Vision</span><span class="tr">Görüntü</span></h4><div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">ViT</span><span class="chip">OCR</span></div></div>
-      <div class="sg"><h4><span class="en">AI &amp; data</span><span class="tr">YZ &amp; veri</span></h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Pandas</span></div></div>
-      <div class="sg"><h4>NLP &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">Sentence-Transformers</span><span class="chip">pgvector</span></div></div>
-      <div class="sg"><h4>Web</h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span></div></div>
-      <div class="sg"><h4><span class="en">Data &amp; infra</span><span class="tr">Veri &amp; altyapı</span></h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Triton</span><span class="chip">Azure</span><span class="chip">RabbitMQ</span></div></div>
-      <div class="sg"><h4><span class="en">Mobile &amp; languages</span><span class="tr">Mobil &amp; diller</span></h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip"><span class="en">English B2+</span><span class="tr">İngilizce B2+</span></span></div></div>
+      <div class="sg"><h4><span class="en">Vision</span><span class="tr">Görüntü</span></h4><div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">Vision Transformer</span><span class="chip">OCR</span><span class="chip"><span class="en">Object detection</span><span class="tr">Nesne tespiti</span></span></div></div>
+      <div class="sg"><h4><span class="en">AI &amp; data</span><span class="tr">YZ &amp; veri</span></h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Keras</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">LightGBM</span><span class="chip">SHAP</span><span class="chip">Prophet</span><span class="chip">Pandas</span><span class="chip">NumPy</span></div></div>
+      <div class="sg"><h4><span class="en">NLP &amp; LLM</span><span class="tr">NLP &amp; LLM</span></h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">Sentence-Transformers</span><span class="chip">pgvector</span></div></div>
+      <div class="sg"><h4><span class="en">Web</span><span class="tr">Web</span></h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind CSS</span><span class="chip">Vite</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">Express</span><span class="chip">FastAPI</span><span class="chip">Flask</span></div></div>
+      <div class="sg"><h4><span class="en">Data &amp; infrastructure</span><span class="tr">Veri &amp; altyapı</span></h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">NVIDIA Triton</span><span class="chip">ONNX Runtime</span><span class="chip">RabbitMQ</span><span class="chip">Azure</span><span class="chip">AWS S3</span><span class="chip">GitHub Actions</span><span class="chip">Linux</span></div></div>
+      <div class="sg"><h4><span class="en">Testing</span><span class="tr">Test</span></h4><div class="chips"><span class="chip">Pytest</span><span class="chip">Jest</span><span class="chip">Vitest</span></div></div>
+      <div class="sg"><h4><span class="en">Mobile &amp; languages</span><span class="tr">Mobil &amp; diller</span></h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">JavaScript</span><span class="chip">SQL</span><span class="chip">C / C++</span><span class="chip">PHP</span><span class="chip">Bash</span><span class="chip">Dart</span><span class="chip"><span class="en">English B2+</span><span class="tr">İngilizce B2+</span></span></div></div>
     </div>
   </div>
 </section>
@@ -445,7 +461,7 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       <a class="card rv" style="--d:.15s" href="https://medium.com/@AysenurYldz" target="_blank" rel="noopener"><span class="l"><span class="ico-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 12a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0zm7.4 0c0 3.5-1.5 6.4-3.4 6.4S14.2 15.5 14.2 12s1.5-6.4 3.3-6.4 3.4 2.9 3.4 6.4zM24 12c0 3.1-.5 5.7-1.2 5.7s-1.2-2.6-1.2-5.7.6-5.7 1.2-5.7S24 8.9 24 12z"/></svg></span><span>Medium<small>@AysenurYldz</small></span></span><span class="arrow">↗</span></a>
     </div>
   </div>
-  <footer><span>© 2026 Ayşenur Yıldız · Bursa, Türkiye</span><span><svg class="cat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 46c-2 0-3-2-2-4 2-4 6-6 6-12 0-7 4-12 10-14l2-9c0-1 2-2 3 0l4 7h6l4-7c1-2 3-1 3 0l2 9c5 2 8 7 8 13 0 8-5 12-5 15 0 2 1 2 3 2h5c2 0 2 2 1 2H10z"/></svg></span><a href="#top">↑ <span class="en">Back to top</span><span class="tr">Başa dön</span></a></footer>
+  <footer><span>© 2026 Ayşenur Yıldız · Bursa, Türkiye</span><span><svg class="cat" viewBox="0 0 220 150" role="img" aria-label="Black cat with glasses working on a laptop"> <ellipse cx="110" cy="143" rx="96" ry="5" fill="var(--line)"/> <path class="tail" d="M150 118c22 2 34-10 30-26-2-9-10-12-14-7" fill="none" stroke="#24252b" stroke-width="9" stroke-linecap="round"/> <path d="M62 140c-4-30 10-56 48-56s52 26 48 56z" fill="#24252b"/> <path d="M70 46 74 14l24 20z" fill="#24252b"/><path d="M150 46l-4-32-24 20z" fill="#24252b"/> <path d="M76 38l2-15 11 10z" fill="#f2a897"/><path d="M144 38l-2-15-11 10z" fill="#f2a897"/> <ellipse cx="110" cy="58" rx="42" ry="34" fill="#24252b"/> <g fill="#fff" stroke="#c29b76" stroke-width="3"> <circle cx="92" cy="56" r="12"/><circle cx="128" cy="56" r="12"/> </g> <path d="M104 56h12" stroke="#c29b76" stroke-width="3"/> <g class="eyes"> <ellipse cx="93" cy="58" rx="5" ry="6" fill="#24252b"/><ellipse cx="127" cy="58" rx="5" ry="6" fill="#24252b"/> <circle cx="95" cy="55.5" r="1.8" fill="#fff"/><circle cx="129" cy="55.5" r="1.8" fill="#fff"/> </g> <ellipse cx="78" cy="72" rx="6" ry="3.5" fill="#f2a897" opacity=".55"/><ellipse cx="142" cy="72" rx="6" ry="3.5" fill="#f2a897" opacity=".55"/> <path d="M106 70h8l-4 4z" fill="#f2a897"/> <path d="M110 74c-1 4-5 5-7 3M110 74c1 4 5 5 7 3" fill="none" stroke="#9aa0aa" stroke-width="1.6" stroke-linecap="round"/> <g stroke="#6b6f78" stroke-width="1.3" stroke-linecap="round"><path d="M70 68 52 65M70 73 53 75M150 68l18-3M150 73l17 2"/></g> <rect x="62" y="88" width="96" height="48" rx="7" fill="#5E9396"/> <path d="M110 118c-7-4.5-9-8-6.5-10.5 2-2 5-1 6.5 1.5 1.5-2.5 4.5-3.5 6.5-1.5 2.5 2.5.5 6-6.5 10.5z" fill="#f6d9cf"/> <rect x="72" y="96" width="14" height="9" rx="3" fill="#f6d9cf"/> <text x="79" y="103" font-size="6.5" font-family="monospace" font-weight="700" fill="#5E9396" text-anchor="middle">&lt;/&gt;</text> <rect x="48" y="134" width="124" height="7" rx="3.5" fill="#cfd3d8"/> <ellipse class="paw1" cx="84" cy="134" rx="9" ry="5.5" fill="#24252b"/> <ellipse class="paw2" cx="136" cy="134" rx="9" ry="5.5" fill="#24252b"/> <rect x="180" y="114" width="20" height="22" rx="5" fill="#e3d4c4"/> <path d="M200 120c7 0 7 10 0 10" fill="none" stroke="#e3d4c4" stroke-width="3.5"/> <rect x="183" y="117" width="14" height="5" rx="2" fill="#8b6a55"/> <path class="steam" d="M186 108c-3-4 3-6 0-10M194 108c-3-4 3-6 0-10" fill="none" stroke="#c4bbb2" stroke-width="2" stroke-linecap="round"/> </svg></span><a href="#top">↑ <span class="en">Back to top</span><span class="tr">Başa dön</span></a></footer>
 </section>
 </main>
 
