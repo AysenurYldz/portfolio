@@ -88,9 +88,12 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .rot>span{justify-self:start;align-self:start;}
 .rot>span{grid-area:1/1;transform:translateY(110%);transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
 .rot>span.on{transform:none}.rot>span.out{transform:translateY(-110%)}
-.b-photo{grid-row:span 2;padding:0}
-.b-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.b-photo:hover img{transform:scale(1.05)}
+.b-photo{grid-row:span 2;padding:0;min-height:360px}
+.b-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 5s linear}
+.b-photo img.on{opacity:1;transform:scale(1)}
+.b-photo .dots{position:absolute;top:14px;right:16px;z-index:2;display:flex;gap:5px}
+.b-photo .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);transition:background .3s,width .3s}
+.b-photo .dots i.on{background:#fff;width:16px;border-radius:4px}
 .b-photo .tag{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;padding:10px 14px;border-radius:18px;font-size:13px;font-weight:600;
   background:color-mix(in srgb,#0d0f12 45%,transparent);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .b-now{background:var(--sage)}
@@ -102,7 +105,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .b-award::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 55%,rgba(10,12,15,.85))}
 .b-award .in{position:absolute;inset:auto 16px 14px auto;text-align:right}
 .b-award .big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.b-stack{grid-column:1/-1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--sky)}
+.b-stack{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--sky)}
 .mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq .t{display:flex;gap:8px;width:max-content;animation:mq 38s linear infinite}
 .mq .t.rev{animation-direction:reverse;animation-duration:44s}
@@ -114,7 +117,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .b-social a:hover{background:var(--acc-soft);transform:translateY(-2px)}
 .b-social svg{width:20px;height:20px}
 @media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-intro{grid-column:auto}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-intro,.b-stack{grid-column:auto}.b-photo{min-height:440px}}
 
 /* sections */
 section{scroll-margin-top:80px}
@@ -258,15 +261,21 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
         <a class="btn alt" href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
       </div>
     </div>
+        <div class="card b-photo rv" style="--d:.06s" data-slides>
+      <img class="on" src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the Teknofest 2023 third-place trophy" style="object-position:50% 85%" data-en="Teknofest 2023 · 3rd place" data-tr="Teknofest 2023 · Türkiye 3.'sü">
+      <img src="assets/foto/erasmus-stant.webp" alt="Ayşenur Yıldız at the Erasmus+ AI-UP course" style="object-position:28% 50%" data-en="Erasmus+ AI-UP · Hungary" data-tr="Erasmus+ AI-UP · Macaristan">
+      <img src="assets/foto/wenergy-temel.webp" alt="W-energy online programme session" style="object-position:22% 50%" data-en="W-energy · Koç &amp; Aygaz" data-tr="W-energy · Koç ve Aygaz">
+      <span class="tag"><span class="cap">Teknofest 2023</span><span id="clock">--:--</span></span>
+    </div>
+
     <div class="card b-now rv" style="--d:.12s">
       <div class="k"><span class="en">Right now</span><span class="tr">Şu an</span></div>
       <strong><span class="en">Team lead, AI &amp; full stack</span><span class="tr">Ekip lideri, YZ &amp; full stack</span></strong>
       <span class="s">Birsav Bilişim · <span class="en">since Dec 2025</span><span class="tr">Ara 2025'ten beri</span></span>
-      <span class="s">Bursa, Türkiye · <b id="clock">--:--</b></span>
     </div>
 
-    <button type="button" class="card b-award rv" style="--d:.18s" data-lb="assets/foto/teknofest23-kupa.webp" data-cap="Teknofest 2023 — AI in Transportation, 3rd place">
-      <img src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the Teknofest 2023 trophy" style="object-position:50% 100%">
+    <button type="button" class="card b-award rv" style="--d:.18s" data-lb="assets/foto/teknofest23-sahne.webp" data-cap="Teknofest 2023 — AI in Transportation, 3rd place">
+      <img src="assets/foto/teknofest23-sahne.webp" alt="Teknofest 2023 award ceremony" style="object-position:70% 70%">
       <span class="in"><span class="big">3.</span><br><b>Teknofest 2023</b><br><small><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></small></span>
     </button>
 
@@ -325,7 +334,7 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
   <div class="g2">
     <article class="card award lift rv">
       <div class="slides" data-slides><span class="badge"><span class="en">3rd in Türkiye</span><span class="tr">Türkiye 3.'sü</span></span>
-        <img class="on" src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the third-place trophy" style="object-position:50% 72%"><img src="assets/foto/teknofest23-sahne.webp" alt="Award ceremony" loading="lazy" style="object-position:70% 70%"><img src="assets/foto/teknofest23-takim.webp" alt="ForesighTech team" loading="lazy"><img src="assets/foto/foresightech-pano.webp" alt="ForesighTech board" loading="lazy"><img src="assets/foto/teknofest23-subu.webp" alt="SUBÜ teams" loading="lazy" style="object-position:62% 40%"></div>
+        <img class="on" src="assets/foto/teknofest23-sahne.webp" alt="Award ceremony" style="object-position:70% 70%"><img src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the third-place trophy" loading="lazy" style="object-position:50% 72%"><img src="assets/foto/teknofest23-takim.webp" alt="ForesighTech team" loading="lazy"><img src="assets/foto/foresightech-pano.webp" alt="ForesighTech board" loading="lazy"><img src="assets/foto/teknofest23-subu.webp" alt="SUBÜ teams" loading="lazy" style="object-position:62% 40%"></div>
       <div class="body"><span class="meta">Teknofest 2023 · ForesighTech</span><h3><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></h3><p><span class="en">Team captain of ForesighTech. We developed a YOLO-based system that detects safe landing zones for UAVs in real time and distinguishes people, animals and ground vehicles in the landing area. I was responsible for training, optimising and improving the real-time performance of the YOLO model, and led project management.</span><span class="tr">ForesighTech takım kaptanı. İHA'lar için güvenli iniş alanlarını gerçek zamanlı tespit eden, iniş bölgesindeki insan, hayvan ve kara taşıtlarını ayırt eden YOLO tabanlı sistem geliştirdik. YOLO modelinin eğitimi, optimizasyonu ve gerçek zamanlı performansının iyileştirilmesinden sorumluydum; proje yönetimini yürüttüm.</span></p></div>
     </article>
     <article class="card award lift rv" style="--d:.08s">
@@ -456,10 +465,10 @@ document.addEventListener('DOMContentLoaded',function(){
     c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
 
   /* award slideshows */
-  document.querySelectorAll('[data-slides]').forEach(function(s,k){var im=[].slice.call(s.querySelectorAll('img'));if(im.length<2)return;
+  document.querySelectorAll('[data-slides]').forEach(function(s,k){var im=[].slice.call(s.querySelectorAll('img'));if(im.length<2)return;var cap=s.querySelector('.cap');function sc(j){if(cap&&im[j].dataset.en)cap.textContent=im[j].dataset[lang()]||im[j].dataset.en}sc(0);document.getElementById('langBtn').addEventListener('click',function(){sc(i)});
     var d=document.createElement('span');d.className='dots';im.forEach(function(_,i){var x=document.createElement('i');if(!i)x.className='on';d.appendChild(x)});s.appendChild(d);
     var dots=[].slice.call(d.children),i=0;if(reduce)return;
-    setTimeout(function(){setInterval(function(){im[i].classList.remove('on');dots[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');dots[i].classList.add('on')},3600)},k*700)});
+    setTimeout(function(){setInterval(function(){im[i].classList.remove('on');dots[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');dots[i].classList.add('on');sc(i)},3600)},k*700)});
 
   /* copy email */
   document.getElementById('copyBtn').onclick=function(){var b=this;try{navigator.clipboard.writeText('aysenur.yildiz.2905@gmail.com');b.innerHTML=lang()==='tr'?'Kopyalandı ✓':'Copied ✓';setTimeout(function(){b.innerHTML='<span class="en">Copy</span><span class="tr">Kopyala</span>'},1800)}catch(e){}};
