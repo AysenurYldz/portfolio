@@ -1,0 +1,477 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayşenur Yıldız — AI Engineer / Full Stack Developer</title>
+<meta name="description" content="Ayşenur Yıldız — AI Engineer and Full Stack Developer in Bursa, Türkiye. Computer vision, OCR, NLP and deep learning; Next.js, Node.js and Flutter product engineering.">
+<meta name="author" content="Ayşenur Yıldız">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayşenur Yıldız — AI Engineer / Full Stack Developer">
+<meta property="og:description" content="I build computer vision, OCR and NLP models — and the web and mobile products they run in.">
+<meta property="og:url" content="https://aysenuryldz.github.io/portfolio/">
+<meta property="og:image" content="https://aysenuryldz.github.io/portfolio/assets/foto/teknofest22-tek.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%235E9396'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='26' fill='%23fff' text-anchor='middle'%3EAY%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f3ef; --card:#ffffff; --card2:#fbfaf7; --ink:#15171c; --mute:#6b6f78; --line:#e6e3dc;
+  --acc:#5E9396; --acc-soft:#e3efef; --sky:#dbe8f0; --peach:#f6d9cf; --sage:#e3ecdf; --ok:#2fb36d;
+  --shadow:0 1px 2px rgba(21,23,28,.04),0 8px 24px -12px rgba(21,23,28,.12);
+  --r:28px; --gap:14px; --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0f12; --card:#15181d; --card2:#1a1e24; --ink:#eef0f3; --mute:#9aa0aa; --line:#242931;
+  --acc:#7fb8bb; --acc-soft:#1c2a2c; --sky:#1a2530; --peach:#2c201d; --sage:#1d261c; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d0f12; --card:#15181d; --card2:#1a1e24; --ink:#eef0f3; --mute:#9aa0aa; --line:#242931;
+  --acc:#7fb8bb; --acc-soft:#1c2a2c; --sky:#1a2530; --peach:#2c201d; --sage:#1d261c; --shadow:none; color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html.lenis{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:root:not([data-lang="tr"]) .tr{display:none}
+:root[data-lang="tr"] .en{display:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
+::selection{background:var(--acc);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* nav pill */
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:100;display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border:1px solid var(--line);box-shadow:var(--shadow);max-width:calc(100% - 24px)}
+.nav a,.nav button{padding:8px 14px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--mute);transition:background .25s,color .25s;white-space:nowrap}
+.nav a:hover,.nav button:hover,.nav a.on{background:var(--acc-soft);color:var(--ink)}
+.nav .me{display:flex;align-items:center;gap:8px;color:var(--ink);padding:4px 12px 4px 4px}
+.nav .me img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.nav .sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.nav .lang b{color:var(--ink)}
+.nav .ico{width:36px;height:36px;padding:0;display:grid;place-items:center}
+.nav .ico svg{width:17px;height:17px}
+@media (max-width:860px){.nav .links{display:none}}
+
+/* cards */
+.card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);overflow:hidden;isolation:isolate;
+  transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.card::after{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .4s;pointer-events:none;
+  background:radial-gradient(420px circle at var(--x,50%) var(--y,50%),color-mix(in srgb,var(--acc) 16%,transparent),transparent 60%)}
+.card:hover::after{opacity:1}
+a.card:hover,button.card:hover,.card.lift:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.k{font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--mute);display:flex;align-items:center;gap:8px}
+.k .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--card2);border:1px solid var(--line);color:var(--mute)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;white-space:nowrap;flex:0 0 auto;border-radius:999px;font-weight:700;font-size:14px;transition:transform .3s,background .3s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.alt{background:var(--card2);border:1px solid var(--line)}
+.btn:hover{transform:translateY(-2px)}
+.arrow{display:inline-block;transition:transform .3s}
+a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
+
+/* hero bento */
+.hero{padding-top:92px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(170px,auto);gap:var(--gap)}
+.b-intro{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:linear-gradient(160deg,var(--card) 40%,var(--acc-soft))}
+.b-intro h1{margin:0;font-size:clamp(34px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;font-weight:800}
+.b-intro h1 .soft{color:var(--acc)}
+.b-intro p{margin:0;color:var(--mute);font-size:16px;max-width:34em}
+.rot{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.06em;transition:width .6s cubic-bezier(.7,0,.2,1)}
+.rot>span{justify-self:start;}
+.rot span{grid-area:1/1;transform:translateY(110%);transition:transform .7s cubic-bezier(.7,0,.2,1);white-space:nowrap}
+.rot span.on{transform:none}.rot span.out{transform:translateY(-110%)}
+.b-photo{grid-row:span 2;padding:0}
+.b-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.b-photo:hover img{transform:scale(1.05)}
+.b-photo .tag{position:absolute;left:12px;right:12px;bottom:12px;display:flex;justify-content:space-between;padding:10px 14px;border-radius:18px;font-size:13px;font-weight:600;
+  background:color-mix(in srgb,#0d0f12 45%,transparent);color:#fff;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.b-now{background:var(--sage)}
+.b-now strong,.b-edu strong{display:block;font-size:19px;line-height:1.2;letter-spacing:-.02em;margin-top:10px}
+.b-now span.s,.b-edu span.s{display:block;color:var(--mute);font-size:13.5px;margin-top:6px}
+.b-award{padding:0;color:#fff}
+.b-award img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s}
+.b-award:hover img{transform:scale(1.06)}
+.b-award::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(10,12,15,.82))}
+.b-award .in{position:absolute;inset:auto 18px 16px 18px}
+.b-award .big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.b-stack{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--sky)}
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq .t{display:flex;gap:8px;width:max-content;animation:mq 38s linear infinite}
+.mq .t.rev{animation-direction:reverse;animation-duration:44s}
+.mq .chip{background:var(--card);font-size:13px;color:var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.b-edu{background:var(--peach)}
+.b-social{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+.b-social a{display:flex;flex-direction:column;justify-content:space-between;padding:12px;border-radius:18px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;transition:background .3s,transform .3s}
+.b-social a:hover{background:var(--acc-soft);transform:translateY(-2px)}
+.b-social svg{width:20px;height:20px}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-photo{grid-row:span 2}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-intro,.b-stack{grid-column:auto}.b-photo{height:420px}}
+
+/* sections */
+section{scroll-margin-top:80px}
+.sec{padding-top:88px}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:22px}
+.sh h2{margin:0;font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+.sh p{margin:6px 0 0;color:var(--mute);max-width:40em}
+.sh .n{font-size:13px;font-weight:700;color:var(--acc);background:var(--acc-soft);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+@media (max-width:980px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g3,.g4,.g2{grid-template-columns:minmax(0,1fr)}}
+.card h3{margin:10px 0 8px;font-size:18px;letter-spacing:-.02em;line-height:1.25}
+.card p{margin:0 0 14px;color:var(--mute);font-size:14.5px}
+.ico-b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--acc-soft);color:var(--acc)}
+.ico-b svg{width:22px;height:22px}
+
+/* pipeline */
+.pipe .card{min-height:190px;display:flex;flex-direction:column}
+.pipe .num{font-size:13px;font-weight:800;color:var(--acc)}
+.pipe .tools{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:14px;max-width:52em}
+
+/* awards */
+.award{padding:0;display:flex;flex-direction:column}
+.award .slides{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card2)}
+.award .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 5s linear}
+.award .slides img.on{opacity:1;transform:scale(1)}
+.award .slides .typo{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(150deg,var(--acc),#2F3A4A);color:#fff}
+.award .slides .typo b{font-size:56px;letter-spacing:-.04em;line-height:1}
+.award .badge{position:absolute;top:14px;left:14px;z-index:2;padding:7px 12px;border-radius:999px;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.92);color:#15171c}
+.award .dots{position:absolute;bottom:12px;right:14px;z-index:2;display:flex;gap:5px}
+.award .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);transition:background .3s,width .3s}
+.award .dots i.on{background:#fff;width:16px;border-radius:4px}
+.award .body{padding:20px 22px 22px}
+.award .meta{font-size:13px;font-weight:700;color:var(--acc)}
+
+/* projects */
+.proj{display:flex;flex-direction:column;min-height:200px}
+.proj .top{display:flex;justify-content:space-between;align-items:flex-start}
+.proj .top .arrow{font-size:20px;color:var(--mute)}
+.proj .chips{margin-top:auto}
+
+/* certificates */
+.cert{padding:10px;text-align:left}
+.cert .im{aspect-ratio:1.414/1;border-radius:18px;overflow:hidden;background:var(--card2)}
+.cert .im img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.cert .im.tall img{object-fit:contain;background:#fff}
+.cert:hover .im img{transform:scale(1.05)}
+.cert b{display:block;font-size:14px;line-height:1.3;margin:12px 6px 2px}
+.cert small{display:block;color:var(--mute);font-size:12.5px;margin:0 6px 6px}
+.cert.verify .im{display:grid;place-items:center;background:var(--acc);color:#fff;font-weight:800;font-size:18px;letter-spacing:.02em;text-align:center;padding:12px}
+
+/* path + stack */
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+@media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 22px 26px}
+.tl li::before{content:"";position:absolute;left:5px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:5px;width:12px;height:12px;border-radius:50%;background:var(--card);border:3px solid var(--acc)}
+.tl .d{font-size:12.5px;font-weight:700;color:var(--acc)}
+.tl strong{display:block;font-size:16px;letter-spacing:-.01em;margin-top:2px}
+.tl .o{display:block;font-size:13.5px;color:var(--mute)}
+.tl p{margin:6px 0 0;font-size:14px;color:var(--mute)}
+.stk h4{margin:18px 0 8px;font-size:13px;color:var(--mute);font-weight:700}
+.stk h4:first-of-type{margin-top:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:var(--gap)}
+.c-main{background:linear-gradient(150deg,var(--acc),#2F3A4A);color:#fff;border:0;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:300px}
+.c-main h2{margin:0;font-size:clamp(40px,6vw,72px);letter-spacing:-.045em;line-height:1;font-weight:800}
+.c-main p{margin:0;color:rgba(255,255,255,.82);max-width:30em}
+.c-main .mailrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.c-main .mail{font-size:clamp(17px,2vw,22px);font-weight:700;letter-spacing:-.02em;border-bottom:2px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
+.c-main .copy{padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.16);font-size:13px;font-weight:700;transition:background .3s}
+.c-main .copy:hover{background:rgba(255,255,255,.28)}
+.c-links{display:grid;gap:var(--gap)}
+.c-links a{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.c-links a .l{display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px}
+.c-links small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:40px 0 34px;color:var(--mute);font-size:13px}
+footer .cat{width:30px;fill:currentColor;vertical-align:middle}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* lightbox */
+dialog.lb{border:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;background:rgba(10,12,15,.9);color:#fff}
+dialog.lb::backdrop{background:transparent}
+dialog.lb .in{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:16px 20px;gap:12px}
+dialog.lb .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;font-weight:600}
+dialog.lb .bar button{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.12)}
+dialog.lb .mid{display:grid;min-height:0}
+dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;border-radius:14px;min-height:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('ay-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a class="me" href="#top"><img src="assets/foto/portre.webp" alt="">Ayşenur</a>
+  <span class="links">
+    <a href="#work"><span class="en">Work</span><span class="tr">İşler</span></a>
+    <a href="#awards"><span class="en">Awards</span><span class="tr">Başarılar</span></a>
+    <a href="#projects"><span class="en">Projects</span><span class="tr">Projeler</span></a>
+    <a href="#certificates"><span class="en">Certificates</span><span class="tr">Sertifikalar</span></a>
+    <a href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
+  </span>
+  <span class="sep"></span>
+  <button type="button" class="lang" id="langBtn" aria-label="Language"><span data-l="en">EN</span> · <span data-l="tr">TR</span></button>
+  <button type="button" class="ico" id="themeBtn" aria-label="Theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</nav>
+
+<main id="top" class="wrap">
+
+<!-- HERO BENTO -->
+<section class="hero">
+  <div class="bento">
+    <div class="card b-intro rv">
+      <div class="k"><span class="dot"></span><span class="en">Open to new projects</span><span class="tr">Yeni projelere açık</span></div>
+      <div>
+        <h1><span class="en">Hi, I'm Ayşenur.</span><span class="tr">Merhaba, ben Ayşenur.</span><br>
+          <span class="soft"><span class="en">I build </span><span class="tr"></span><span class="rot" id="rot"><span class="on"><span class="en">computer vision</span><span class="tr">bilgisayarlı görü</span></span><span>OCR &amp; NLP</span><span><span class="en">deep learning</span><span class="tr">derin öğrenme</span></span><span>full stack</span></span><span class="tr"> ile ürünler geliştiriyorum.</span><span class="en"> products.</span></span></h1>
+      </div>
+      <p><span class="en">AI and Computer Engineer and team lead at Birsav Bilişim. I take products from the idea to the moment they reach users — models, services, web and mobile.</span><span class="tr">Birsav Bilişim'de ekip lideri olan bir Yapay Zekâ ve Bilgisayar Mühendisiyim. Ürünleri fikir aşamasından kullanıcıya ulaşana kadar uçtan uca yürütüyorum: model, servis, web ve mobil.</span></p>
+      <div class="btns">
+        <a class="btn pri" href="#work"><span class="en">See my work</span><span class="tr">İşlerime bak</span> <span class="arrow">↗</span></a>
+        <a class="btn alt" href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
+      </div>
+    </div>
+
+    <button type="button" class="card b-photo rv" style="--d:.06s" data-lb="assets/foto/teknofest22-tek.webp" data-cap="Teknofest 2022" aria-label="Photo">
+      <img src="assets/foto/teknofest22-tek.webp" alt="Ayşenur Yıldız at Teknofest" style="object-position:36% 50%">
+      <span class="tag"><span>Bursa, Türkiye</span><span id="clock">--:--</span></span>
+    </button>
+
+    <div class="card b-now rv" style="--d:.12s">
+      <div class="k"><span class="en">Right now</span><span class="tr">Şu an</span></div>
+      <strong><span class="en">Team lead, AI &amp; full stack</span><span class="tr">Ekip lideri, YZ &amp; full stack</span></strong>
+      <span class="s">Birsav Bilişim · <span class="en">since Dec 2025</span><span class="tr">Ara 2025'ten beri</span></span>
+    </div>
+
+    <button type="button" class="card b-award rv" style="--d:.18s" data-lb="assets/foto/teknofest23-sahne.webp" data-cap="Teknofest 2023 — AI in Transportation, 3rd place">
+      <img src="assets/foto/teknofest23-sahne.webp" alt="Teknofest 2023 award ceremony" style="object-position:70% 70%">
+      <span class="in"><span class="big">3.</span><br><b>Teknofest 2023</b><br><small><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></small></span>
+    </button>
+
+    <div class="card b-stack rv" style="--d:.1s">
+      <div class="k"><span class="en">Daily toolbox</span><span class="tr">Günlük araçlarım</span></div>
+      <div class="mq"><div class="t"><span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">Vision Transformer</span><span class="chip">OCR</span><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">pgvector</span></div></div>
+      <div class="mq"><div class="t rev"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">NVIDIA Triton</span><span class="chip">Flutter</span></div></div>
+    </div>
+
+    <div class="card b-edu rv" style="--d:.16s">
+      <div class="k"><span class="en">M.Sc. · thesis stage</span><span class="tr">Yüksek lisans · tez aşaması</span></div>
+      <strong><span class="en">Image forgery localization</span><span class="tr">Görüntü sahteciliği tespiti</span></strong>
+      <span class="s"><span class="en">Bursa Technical University</span><span class="tr">Bursa Teknik Üniversitesi</span></span>
+    </div>
+
+    <div class="card b-social rv" style="--d:.22s">
+      <a href="https://github.com/AysenurYldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub</a>
+      <a href="https://linkedin.com/in/aysenuryildizz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+      <a href="https://medium.com/@AysenurYldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 12a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0zm7.4 0c0 3.5-1.5 6.4-3.4 6.4S14.2 15.5 14.2 12s1.5-6.4 3.3-6.4 3.4 2.9 3.4 6.4zM24 12c0 3.1-.5 5.7-1.2 5.7s-1.2-2.6-1.2-5.7.6-5.7 1.2-5.7S24 8.9 24 12z"/></svg>Medium</a>
+      <a href="mailto:aysenur.yildiz.2905@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>E-mail</a>
+    </div>
+  </div>
+</section>
+
+<!-- PIPELINE -->
+<section class="sec" id="pipeline">
+  <div class="sh rv"><div><h2><span class="en">How I work</span><span class="tr">Nasıl çalışıyorum</span></h2><p><span class="en">I take part in all four stages; the hard part is usually where they meet.</span><span class="tr">Dört adımın tamamında görev alıyorum; zorluk çoğunlukla adımların kesiştiği yerde çıkıyor.</span></p></div></div>
+  <div class="g4 pipe">
+    <div class="card lift rv"><span class="num">01</span><h3><span class="en">Data</span><span class="tr">Veri</span></h3><p><span class="en">Collect, label and preprocess — identically for training and inference.</span><span class="tr">Topla, etiketle, ön işle — eğitimde ve çıkarımda birebir aynı.</span></p><span class="tools">Pandas · NumPy · OpenCV</span></div>
+    <div class="card lift rv" style="--d:.06s"><span class="num">02</span><h3>Model</h3><p><span class="en">Train, evaluate and optimise until it fits the latency budget.</span><span class="tr">Eğit, değerlendir, gecikme bütçesine sığana kadar optimize et.</span></p><span class="tools">PyTorch · TensorFlow · YOLO</span></div>
+    <div class="card lift rv" style="--d:.12s"><span class="num">03</span><h3><span class="en">Service</span><span class="tr">Servis</span></h3><p><span class="en">Package and serve models as endpoints other apps can call.</span><span class="tr">Modeli paketle, uygulamaların çağırabileceği servise dönüştür.</span></p><span class="tools">Docker · Triton · ONNX · REST</span></div>
+    <div class="card lift rv" style="--d:.18s"><span class="num">04</span><h3><span class="en">Product</span><span class="tr">Ürün</span></h3><p><span class="en">Turn confidence scores into screens people can act on.</span><span class="tr">Güven skorunu kullanıcının karar verebileceği ekrana dönüştür.</span></p><span class="tools">Next.js · Node.js · Flutter</span></div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="sh rv"><div><h2><span class="en">What I build at work</span><span class="tr">İş yerinde geliştirdiklerim</span></h2><p><span class="en">Live systems for public- and private-sector clients; I develop every layer myself. Client names stay private.</span><span class="tr">Kamu ve özel sektör müşterileri için yayında olan sistemler; tüm katmanları kendim geliştiriyorum. Müşteri adlarını paylaşmıyorum.</span></p></div><span class="n">07</span></div>
+  <div class="g3">
+    <div class="card lift rv"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></div><h3><span class="en">Municipal ERP modules</span><span class="tr">Belediye ERP modülleri</span></h3><p><span class="en">Council Affairs, Municipal Council, Executive Committee, Archive, Legal and Private Office on Biryerden — clause-by-clause parity with legislation and the previous system.</span><span class="tr">Biryerden'de Yazı İşleri, Meclis, Encümen, Arşiv, Hukuk ve Özel Kalem; mevzuat ve önceki sistemle madde madde işlev eşitliği.</span></p><div class="chips"><span class="chip">Node.js</span><span class="chip">React</span><span class="chip">PostgreSQL</span></div></div>
+    <div class="card lift rv" style="--d:.06s"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3><span class="en">Smart library</span><span class="tr">Akıllı kütüphane</span></h3><p><span class="en">A pipeline that reads desk occupancy (occupied · away · free) from camera footage in real time, plus the e-library screens on top.</span><span class="tr">Kamera görüntüsünden masa doluluğunu (dolu · ara · boş) gerçek zamanlı çıkaran hat ve buna bağlı e-kütüphane ekranları.</span></p><div class="chips"><span class="chip">YOLO</span><span class="chip">Python</span><span class="chip">Next.js</span></div></div>
+    <div class="card lift rv" style="--d:.12s"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8 12 3 3 8v8l9 5 9-5V8z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3><span class="en">Warehouse &amp; inventory</span><span class="tr">Depo ve envanter</span></h3><p><span class="en">BirStok: real-time digital tracking of industrial slabs and products across every warehouse process.</span><span class="tr">BirStok: endüstriyel plaka ve ürünlerin tüm depo süreçlerinde gerçek zamanlı dijital takibi.</span></p><div class="chips"><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">SQL</span></div></div>
+    <div class="card lift rv"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M17 11a3 3 0 1 0 0-6M22 21a5 5 0 0 0-4-4.9"/></svg></div><h3><span class="en">HR systems</span><span class="tr">İK sistemleri</span></h3><p><span class="en">Personnel records, internal processes and reporting modules for HR teams.</span><span class="tr">İnsan kaynakları ekipleri için personel kayıtları, iç süreçler ve raporlama modülleri.</span></p><div class="chips"><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">SQL</span></div></div>
+    <div class="card lift rv" style="--d:.06s"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3><span class="en">Sports &amp; facilities</span><span class="tr">Spor ve tesis</span></h3><p><span class="en">Membership, booking and day-to-day operations for public sports facilities.</span><span class="tr">Kamu spor tesislerinin üyelik, rezervasyon ve günlük işleyişi.</span></p><div class="chips"><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">SQL</span></div></div>
+    <div class="card lift rv" style="--d:.12s"><div class="ico-b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3><span class="en">Municipal mobile apps</span><span class="tr">Belediye mobil uygulamaları</span></h3><p><span class="en">iOS and Android apps for city services, running on Node.js APIs — plus community and venture sites in Next.js.</span><span class="tr">Şehir hizmetleri için iOS ve Android uygulamaları (Node.js API'leri üzerinde); ayrıca Next.js ile topluluk ve girişim siteleri.</span></p><div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">REST</span></div></div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="sec" id="awards">
+  <div class="sh rv"><div><h2><span class="en">Competitions &amp; programmes</span><span class="tr">Yarışmalar ve programlar</span></h2><p><span class="en">Teknofest twice, a TÜBİTAK-funded thesis, an Erasmus+ course and mentoring.</span><span class="tr">İki kez Teknofest, TÜBİTAK destekli bitirme tezi, Erasmus+ kursu ve mentorluk.</span></p></div><span class="n">05</span></div>
+  <div class="g2">
+    <article class="card award lift rv">
+      <div class="slides" data-slides><span class="badge"><span class="en">3rd in Türkiye</span><span class="tr">Türkiye 3.'sü</span></span>
+        <img class="on" src="assets/foto/teknofest23-sahne.webp" alt="Award ceremony" style="object-position:70% 70%"><img src="assets/foto/teknofest23-takim.webp" alt="ForesighTech team" loading="lazy"><img src="assets/foto/foresightech-pano.webp" alt="ForesighTech board" loading="lazy"><img src="assets/foto/teknofest23-subu.webp" alt="SUBÜ teams" loading="lazy" style="object-position:62% 40%"></div>
+      <div class="body"><span class="meta">Teknofest 2023 · ForesighTech</span><h3><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></h3><p><span class="en">As team captain I ran planning and trained the YOLO model myself: real-time detection of safe UAV landing zones, telling people, animals and vehicles apart in any weather. SUBÜ teams took the top three; we finished third.</span><span class="tr">Takım kaptanı olarak planlamayı yürüttüm ve YOLO modelini bizzat eğittim: İHA'lar için güvenli iniş alanını her havada gerçek zamanlı tespit eden, insan, hayvan ve aracı ayırt eden sistem. İlk üç sırayı SUBÜ takımları aldı; biz üçüncü olduk.</span></p></div>
+    </article>
+    <article class="card award lift rv" style="--d:.08s">
+      <div class="slides" data-slides><span class="badge">Finalist</span>
+        <img class="on" src="assets/foto/teknofest22-tek.webp" alt="At Teknofest 2022" style="object-position:36% 50%"><img src="assets/foto/teknofest22-sahne.webp" alt="Final presentation" loading="lazy" style="object-position:35% 62%"><img src="assets/foto/teknofest22-takim.webp" alt="Team" loading="lazy"></div>
+      <div class="body"><span class="meta">Teknofest 2022</span><h3><span class="en">AI in Healthcare</span><span class="tr">Sağlıkta Yapay Zekâ</span></h3><p><span class="en">AI developer on a YOLO-based model detecting six acute conditions and the healthy case from abdominal CT, using Ministry of Health data. I presented our approach in the final.</span><span class="tr">Sağlık Bakanlığı verisiyle abdomen BT'den altı akut hastalığı ve sağlıklı durumu tespit eden YOLO tabanlı modelde yapay zekâ geliştiricisiydim; yaklaşımımızı finalde sundum.</span></p></div>
+    </article>
+    <article class="card award lift rv">
+      <div class="slides"><div class="typo"><small>TÜBİTAK 2209-A</small><b><span class="en">Sign → Text</span><span class="tr">İşaret → Metin</span></b></div></div>
+      <div class="body"><span class="meta"><span class="en">Undergraduate thesis · 2023</span><span class="tr">Lisans bitirme tezi · 2023</span></span><h3><span class="en">Sign language to text</span><span class="tr">İşaret dilinden metne</span></h3><p><span class="en">A CNN + LSTM model that reads sign language from video and turns it into text for the hearing impaired; data collection, training and error analysis end to end.</span><span class="tr">İşitme engelliler için videodan işaret dilini okuyup metne çeviren CNN + LSTM modeli; veri toplama, eğitim ve hata analizi uçtan uca.</span></p></div>
+    </article>
+    <article class="card award lift rv" style="--d:.08s">
+      <div class="slides" data-slides><span class="badge">Erasmus+ · Youthpass</span>
+        <img class="on" src="assets/foto/ai-up-afis.webp" alt="AI-UP poster" style="object-position:50% 40%"><img src="assets/foto/erasmus-pano.webp" alt="Workshop board" loading="lazy"><img src="assets/foto/erasmus-masa.webp" alt="Group work" loading="lazy"></div>
+      <div class="body"><span class="meta">Fonyód · 2026</span><h3><span class="en">AI-UP training course</span><span class="tr">AI-UP eğitim kursu</span></h3><p><span class="en">An English-language Erasmus+ course with 24 participants from six countries on AI in education: prompt design, generative tools, ethics, bias and data protection.</span><span class="tr">Altı ülkeden 24 katılımcıyla İngilizce yürütülen, eğitimde yapay zekâ üzerine Erasmus+ kursu: prompt tasarımı, üretken araçlar, etik, önyargı ve veri koruma.</span></p></div>
+    </article>
+    <article class="card award lift rv" style="grid-column:1/-1">
+      <div class="slides" data-slides style="aspect-ratio:21/8"><span class="badge">W-energy · 2023—2025</span>
+        <img class="on" src="assets/foto/wenergy-oturum.webp" alt="Online mentoring session"></div>
+      <div class="body"><span class="meta">Koç · Aygaz · <span lang="tr">Yönderle</span></span><h3><span class="en">Entrepreneurship &amp; mentoring</span><span class="tr">Girişimcilik ve mentorluk</span></h3><p><span class="en">Completed the 40-hour W-energy for Innovation programme (2023), then returned to W-energy for Future as a mentor for young women in tech (2025).</span><span class="tr">40 saatlik W-energy for Innovation programını tamamladım (2023); ardından W-energy for Future'da teknolojideki genç kadınlara mentor oldum (2025).</span></p></div>
+    </article>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects">
+  <div class="sh rv"><div><h2><span class="en">Open-source projects</span><span class="tr">Açık kaynak projeler</span></h2><p><span class="en">Selected repositories on GitHub.</span><span class="tr">GitHub'daki seçilmiş depolar.</span></p></div><span class="n">08</span></div>
+  <div class="g4">
+    <a class="card proj rv" href="https://github.com/AysenurYldz/CNN-ile-isaret-dili-tanima" target="_blank" rel="noopener"><div class="top"><div class="ico-b">✋</div><span class="arrow">↗</span></div><h3><span class="en">Sign language recognition</span><span class="tr">İşaret dili tanıma</span></h3><p><span class="en">Video to text with CNN + LSTM.</span><span class="tr">CNN + LSTM ile videodan metne.</span></p><div class="chips"><span class="chip">CNN</span><span class="chip">LSTM</span></div></a>
+    <a class="card proj rv" style="--d:.05s" href="https://github.com/AysenurYldz/Meme-Kanseri-Siniflandirma" target="_blank" rel="noopener"><div class="top"><div class="ico-b">🔬</div><span class="arrow">↗</span></div><h3><span class="en">Breast cancer classification</span><span class="tr">Meme kanseri sınıflandırma</span></h3><p><span class="en">Comparing EfficientNet-B7, ResNet-50 and VGG-19.</span><span class="tr">EfficientNet-B7, ResNet-50 ve VGG-19 karşılaştırması.</span></p><div class="chips"><span class="chip">Transfer learning</span></div></a>
+    <a class="card proj rv" style="--d:.1s" href="https://github.com/AysenurYldz/Drone-based-agricultural-field-observation---Reinforcement-Learning" target="_blank" rel="noopener"><div class="top"><div class="ico-b">🚁</div><span class="arrow">↗</span></div><h3><span class="en">Agricultural drone (RL)</span><span class="tr">Tarım dronu (RL)</span></h3><p><span class="en">Plans its route and classifies plant health in flight.</span><span class="tr">Rotasını planlayıp uçuşta bitki sağlığını sınıflandırıyor.</span></p><div class="chips"><span class="chip">Gym</span><span class="chip">Keras</span></div></a>
+    <a class="card proj rv" style="--d:.15s" href="https://github.com/AysenurYldz/Triton_Inference_Server" target="_blank" rel="noopener"><div class="top"><div class="ico-b">⚙️</div><span class="arrow">↗</span></div><h3>Triton Inference Server</h3><p><span class="en">Trained models as production endpoints.</span><span class="tr">Eğitilmiş modelleri üretim servisine dönüştürme.</span></p><div class="chips"><span class="chip">ONNX</span><span class="chip">Docker</span></div></a>
+    <a class="card proj rv" href="https://github.com/AysenurYldz/Kalp-Atislari-Anormalliklerin-Siniflandirilmasi" target="_blank" rel="noopener"><div class="top"><div class="ico-b">❤️</div><span class="arrow">↗</span></div><h3><span class="en">Heartbeat anomalies</span><span class="tr">Kalp atışı anomalileri</span></h3><p><span class="en">Finding irregular beats in long recordings.</span><span class="tr">Uzun kayıtlarda düzensiz atımları bulma.</span></p><div class="chips"><span class="chip">Signal processing</span></div></a>
+    <a class="card proj rv" style="--d:.05s" href="https://github.com/AysenurYldz/GoruntuIsleme" target="_blank" rel="noopener"><div class="top"><div class="ico-b">🖼️</div><span class="arrow">↗</span></div><h3><span class="en">Image processing toolbox</span><span class="tr">Görüntü işleme araç seti</span></h3><p><span class="en">Filtering, thresholding, contours and edges.</span><span class="tr">Filtreleme, eşikleme, kontur ve kenar analizi.</span></p><div class="chips"><span class="chip">OpenCV</span></div></a>
+    <a class="card proj rv" style="--d:.1s" href="https://github.com/AysenurYldz/Derin-Pekistirmeli-Ogrenme---Final" target="_blank" rel="noopener"><div class="top"><div class="ico-b">🧠</div><span class="arrow">↗</span></div><h3><span class="en">Deep reinforcement learning</span><span class="tr">Derin pekiştirmeli öğrenme</span></h3><p><span class="en">Deep RL agents and a Q-learning taxi from scratch.</span><span class="tr">Derin RL ajanları ve sıfırdan Q-öğrenme taksi ortamı.</span></p><div class="chips"><span class="chip">Q-learning</span></div></a>
+    <a class="card proj rv" style="--d:.15s" href="https://github.com/AysenurYldz/RabbitMQ" target="_blank" rel="noopener"><div class="top"><div class="ico-b">📨</div><span class="arrow">↗</span></div><h3>RabbitMQ</h3><p><span class="en">Async publisher/consumer messaging in Python.</span><span class="tr">Python ile asenkron publisher/consumer mesajlaşma.</span></p><div class="chips"><span class="chip">Python</span></div></a>
+  </div>
+</section>
+
+<!-- CERTIFICATES -->
+<section class="sec" id="certificates">
+  <div class="sh rv"><div><h2><span class="en">Certificates</span><span class="tr">Sertifikalar</span></h2><p>2020 — 2026</p></div><span class="n">10</span></div>
+  <div class="g4">
+    <button type="button" class="card cert lift rv" data-lb="assets/sertifika/teknofest-2023.webp" data-cap="Teknofest 2023 — 3rd"><div class="im"><img loading="lazy" src="assets/sertifika/teknofest-2023.webp" alt="Teknofest 2023 certificate"></div><b><span class="en">Teknofest — AI in Transportation, 3rd</span><span class="tr">Teknofest — Ulaşımda YZ, 3.'lük</span></b><small>T3 · 2023</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.05s" data-lb="assets/sertifika/teknofest-2022.webp" data-cap="Teknofest 2022 — Finalist"><div class="im"><img loading="lazy" src="assets/sertifika/teknofest-2022.webp" alt="Teknofest 2022 certificate"></div><b><span class="en">Teknofest — AI in Healthcare, Finalist</span><span class="tr">Teknofest — Sağlıkta YZ, Finalist</span></b><small>T3 · 2022</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.1s" data-lb="assets/sertifika/youthpass-ai-up.webp" data-cap="Erasmus+ AI-UP — Youthpass"><div class="im tall"><img loading="lazy" src="assets/sertifika/youthpass-ai-up.webp" alt="Youthpass certificate"></div><b>Erasmus+ KA1 — AI-UP</b><small>Youthpass · 2026</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.15s" data-lb="assets/sertifika/girisimcilik.webp" data-cap="W-energy for Innovation — 2023"><div class="im"><img loading="lazy" src="assets/sertifika/girisimcilik.webp" alt="Entrepreneurship certificate"></div><b><span class="en">Advanced Entrepreneurship (40 h)</span><span class="tr">İleri Seviye Girişimcilik (40 saat)</span></b><small>LEARNECO · Aygaz · 2023</small></button>
+    <button type="button" class="card cert lift rv" data-lb="assets/sertifika/mentorluk.webp" data-cap="W-energy for Future — Mentoring, 2025"><div class="im"><img loading="lazy" src="assets/sertifika/mentorluk.webp" alt="Mentoring certificate"></div><b><span class="en">Mentoring — certificate of thanks</span><span class="tr">Mentorluk Teşekkür Sertifikası</span></b><small>LEARNECO · Aygaz · 2025</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.05s" data-lb="assets/sertifika/ml-giris.webp" data-cap="Introduction to Machine Learning — Global AI Hub"><div class="im"><img loading="lazy" src="assets/sertifika/ml-giris.webp" alt="Machine learning certificate"></div><b>Introduction to Machine Learning</b><small>Global AI Hub · 2021</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.1s" data-lb="assets/sertifika/yz-giris.webp" data-cap="Introduction to Artificial Intelligence — Global AI Hub"><div class="im"><img loading="lazy" src="assets/sertifika/yz-giris.webp" alt="AI certificate"></div><b>Introduction to Artificial Intelligence</b><small>Global AI Hub · 2021</small></button>
+    <button type="button" class="card cert lift rv" style="--d:.15s" data-lb="assets/sertifika/python-giris.webp" data-cap="Introduction to Python Programming — Global AI Hub"><div class="im"><img loading="lazy" src="assets/sertifika/python-giris.webp" alt="Python certificate"></div><b>Introduction to Python Programming</b><small>Global AI Hub · 2021</small></button>
+    <button type="button" class="card cert lift rv" data-lb="assets/sertifika/ingilizce-b2.webp" data-cap="English B2 — Justenglish"><div class="im tall"><img loading="lazy" src="assets/sertifika/ingilizce-b2.webp" alt="English certificate"></div><b><span class="en">English — Intermediate (B2)</span><span class="tr">İngilizce — Orta (B2)</span></b><small>Justenglish · 2020</small></button>
+    <a class="card cert verify lift rv" style="--d:.05s" href="https://www.youthpass.eu/verify" target="_blank" rel="noopener"><div class="im">D5M9-86XG<br>9FHP-FLLY</div><b><span class="en">Verify the Youthpass ID</span><span class="tr">Youthpass kimliğini doğrula</span> <span class="arrow">↗</span></b><small>youthpass.eu/verify</small></a>
+  </div>
+</section>
+
+<!-- PATH + STACK -->
+<section class="sec" id="path">
+  <div class="sh rv"><div><h2><span class="en">Experience &amp; stack</span><span class="tr">Deneyim ve teknoloji</span></h2></div></div>
+  <div class="split">
+    <div class="card rv">
+      <ul class="tl">
+        <li><span class="d"><span class="en">Dec 2025 — present</span><span class="tr">Ara 2025 — devam</span></span><strong><span class="en">Team lead — AI &amp; full stack</span><span class="tr">Ekip lideri — YZ &amp; full stack</span></strong><span class="o">Birsav Bilişim · Bursa</span><p><span class="en">Planning, task allocation, technical decisions, client presentations; OCR, chatbots and anomaly detection; private- and public-sector products end to end.</span><span class="tr">Planlama, iş bölümü, teknik kararlar, müşteri sunumları; OCR, chatbot ve anomali tespiti; özel sektör ve kamu ürünleri uçtan uca.</span></p></li>
+        <li><span class="d"><span class="en">Feb 2025 — present</span><span class="tr">Şub 2025 — devam</span></span><strong><span class="en">M.Sc. Computer Engineering</span><span class="tr">Bilgisayar Mühendisliği, Yüksek Lisans</span></strong><span class="o"><span class="en">Bursa Technical University</span><span class="tr">Bursa Teknik Üniversitesi</span></span><p><span class="en">Thesis: pixel-level localization of manipulated regions in images.</span><span class="tr">Tez: görüntülerde manipüle edilmiş bölgelerin piksel düzeyinde konumlandırılması.</span></p></li>
+        <li><span class="d"><span class="en">Oct 2024 — Jan 2025</span><span class="tr">Eki 2024 — Oca 2025</span></span><strong><span class="en">SEO engineer</span><span class="tr">SEO mühendisi</span></strong><span class="o">Gini Talent · <span class="en">Remote</span><span class="tr">Uzaktan</span></span></li>
+        <li><span class="d"><span class="en">Feb — Jun 2024</span><span class="tr">Şub — Haz 2024</span></span><strong><span class="en">AI vocational training</span><span class="tr">YZ mesleki eğitim</span></strong><span class="o"><span class="en">Özdilek Home Textile, R&amp;D</span><span class="tr">Özdilek Ev Tekstil, Ar-Ge</span></span><p><span class="en">Labelling, training; models served with ONNX, NVIDIA Triton and Docker.</span><span class="tr">Etiketleme, eğitim; modeller ONNX, NVIDIA Triton ve Docker ile servis.</span></p></li>
+        <li><span class="d"><span class="en">Jan — Feb 2024</span><span class="tr">Oca — Şub 2024</span></span><strong><span class="en">Intern engineer</span><span class="tr">Stajyer mühendis</span></strong><span class="o">Martur Fompak International</span></li>
+        <li><span class="d"><span class="en">Aug — Sep 2022</span><span class="tr">Ağu — Eyl 2022</span></span><strong><span class="en">Intern engineer</span><span class="tr">Stajyer mühendis</span></strong><span class="o"><span class="en">Novelty AI Technologies</span><span class="tr">Novelty Yapay Zekâ Teknolojileri</span></span></li>
+        <li><span class="d">2020 — 2024</span><strong><span class="en">B.Sc. Computer Engineering</span><span class="tr">Bilgisayar Mühendisliği, Lisans</span></strong><span class="o"><span class="en">Sakarya University of Applied Sciences</span><span class="tr">Sakarya Uygulamalı Bilimler Üniversitesi</span></span></li>
+      </ul>
+    </div>
+    <div class="card stk rv" style="--d:.08s">
+      <h4><span class="en">Vision</span><span class="tr">Görüntü</span></h4><div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">ViT</span><span class="chip">OCR</span></div>
+      <h4><span class="en">AI &amp; data</span><span class="tr">YZ &amp; veri</span></h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Pandas</span></div>
+      <h4>NLP &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">Sentence-Transformers</span><span class="chip">pgvector</span></div>
+      <h4>Web</h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span></div>
+      <h4><span class="en">Data &amp; infra</span><span class="tr">Veri &amp; altyapı</span></h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Triton</span><span class="chip">Azure</span><span class="chip">RabbitMQ</span></div>
+      <h4><span class="en">Mobile &amp; languages</span><span class="tr">Mobil &amp; diller</span></h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip"><span class="en">English B2+</span><span class="tr">İngilizce B2+</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact">
+  <div class="contact">
+    <div class="card c-main rv">
+      <div><h2><span class="en">Contact</span><span class="tr">İletişim</span></h2></div>
+      <p><span class="en">Open to AI engineering and full stack roles, research collaborations and open source. Email or LinkedIn is the fastest way to reach me.</span><span class="tr">Yapay zekâ ve full stack pozisyonlarına, araştırma iş birliklerine ve açık kaynağa açığım. En hızlı e-posta veya LinkedIn üzerinden ulaşabilirsiniz.</span></p>
+      <div class="mailrow"><a class="mail" href="mailto:aysenur.yildiz.2905@gmail.com">aysenur.yildiz.2905@gmail.com</a><button type="button" class="copy" id="copyBtn"><span class="en">Copy</span><span class="tr">Kopyala</span></button></div>
+    </div>
+    <div class="c-links">
+      <a class="card rv" style="--d:.05s" href="https://linkedin.com/in/aysenuryildizz" target="_blank" rel="noopener"><span class="l"><span class="ico-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></span><span>LinkedIn<small>in/aysenuryildizz</small></span></span><span class="arrow">↗</span></a>
+      <a class="card rv" style="--d:.1s" href="https://github.com/AysenurYldz" target="_blank" rel="noopener"><span class="l"><span class="ico-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></span><span>GitHub<small>AysenurYldz</small></span></span><span class="arrow">↗</span></a>
+      <a class="card rv" style="--d:.15s" href="https://medium.com/@AysenurYldz" target="_blank" rel="noopener"><span class="l"><span class="ico-b"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 12a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0zm7.4 0c0 3.5-1.5 6.4-3.4 6.4S14.2 15.5 14.2 12s1.5-6.4 3.3-6.4 3.4 2.9 3.4 6.4zM24 12c0 3.1-.5 5.7-1.2 5.7s-1.2-2.6-1.2-5.7.6-5.7 1.2-5.7S24 8.9 24 12z"/></svg></span><span>Medium<small>@AysenurYldz</small></span></span><span class="arrow">↗</span></a>
+    </div>
+  </div>
+  <footer><span>© 2026 Ayşenur Yıldız · Bursa, Türkiye</span><span><svg class="cat" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 46c-2 0-3-2-2-4 2-4 6-6 6-12 0-7 4-12 10-14l2-9c0-1 2-2 3 0l4 7h6l4-7c1-2 3-1 3 0l2 9c5 2 8 7 8 13 0 8-5 12-5 15 0 2 1 2 3 2h5c2 0 2 2 1 2H10z"/></svg></span><a href="#top">↑ <span class="en">Back to top</span><span class="tr">Başa dön</span></a></footer>
+</section>
+</main>
+
+<dialog class="lb" id="lb" aria-label="Image viewer"><div class="in"><div class="bar"><span id="lbCap"></span><button type="button" id="lbClose"><span class="en">Close</span><span class="tr">Kapat</span> ✕</button></div><div class="mid"><img id="lbImg" alt=""></div><div class="bar"><button type="button" id="lbPrev">←</button><span id="lbNo"></span><button type="button" id="lbNext">→</button></div></div></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var R=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function st(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function lang(){return R.getAttribute('data-lang')==='tr'?'tr':'en'}
+  function setLang(l){R.setAttribute('data-lang',l);R.setAttribute('lang',l);st('ay-lang',l);
+    document.querySelectorAll('#langBtn [data-l]').forEach(function(s){s.style.color=s.dataset.l===l?'var(--ink)':''})}
+  document.getElementById('langBtn').onclick=function(){setLang(lang()==='tr'?'en':'tr')};
+  var sl=st('ay-lang');setLang(sl==='tr'||sl==='en'?sl:((navigator.language||'').toLowerCase().indexOf('tr')===0?'tr':'en'));
+  document.getElementById('themeBtn').onclick=function(){var d=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
+    var n=d?'light':'dark';R.setAttribute('data-theme',n);st('ay-theme',n)};
+
+  var clk=document.getElementById('clock');function tick(){try{clk.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date())}catch(e){}}tick();setInterval(tick,15000);
+
+  /* rotating words */
+  var rw=[].slice.call(document.querySelectorAll('#rot > span')),ri=0;
+  var rot=document.getElementById('rot');function fit(){var s=rw[ri];var v=s.querySelector(lang()==='tr'?'.tr':'.en')||s;rot.style.width=Math.ceil(v.getBoundingClientRect().width||s.scrollWidth)+'px'}
+  setTimeout(fit,300);document.fonts&&document.fonts.ready.then(fit);document.getElementById('langBtn').addEventListener('click',function(){setTimeout(fit,30)});
+  if(!reduce&&rw.length>1)setInterval(function(){var a=rw[ri];ri=(ri+1)%rw.length;var b=rw[ri];fit();a.classList.remove('on');a.classList.add('out');
+    b.classList.remove('out');b.classList.add('on');setTimeout(function(){a.classList.remove('out')},800)},2400);
+
+  /* reveal */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});
+
+  /* card spotlight */
+  if(matchMedia('(hover: hover)').matches)document.addEventListener('pointermove',function(e){var c=e.target.closest('.card');if(!c)return;var r=c.getBoundingClientRect();
+    c.style.setProperty('--x',(e.clientX-r.left)+'px');c.style.setProperty('--y',(e.clientY-r.top)+'px')},{passive:true});
+
+  /* award slideshows */
+  document.querySelectorAll('[data-slides]').forEach(function(s,k){var im=[].slice.call(s.querySelectorAll('img'));if(im.length<2)return;
+    var d=document.createElement('span');d.className='dots';im.forEach(function(_,i){var x=document.createElement('i');if(!i)x.className='on';d.appendChild(x)});s.appendChild(d);
+    var dots=[].slice.call(d.children),i=0;if(reduce)return;
+    setTimeout(function(){setInterval(function(){im[i].classList.remove('on');dots[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');dots[i].classList.add('on')},3600)},k*700)});
+
+  /* copy email */
+  document.getElementById('copyBtn').onclick=function(){var b=this;try{navigator.clipboard.writeText('aysenur.yildiz.2905@gmail.com');b.innerHTML=lang()==='tr'?'Kopyalandı ✓':'Copied ✓';setTimeout(function(){b.innerHTML='<span class="en">Copy</span><span class="tr">Kopyala</span>'},1800)}catch(e){}};
+
+  /* smooth scroll */
+  addEventListener('load',function(){if(reduce||!window.Lenis)return;var l=new Lenis({lerp:.1});(function f(t){l.raf(t);requestAnimationFrame(f)})(performance.now());
+    document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var h=a.getAttribute('href'),el=h==='#top'?0:document.querySelector(h);if(el===null)return;e.preventDefault();l.scrollTo(el,{offset:-70,duration:1.3})})})});
+
+  /* lightbox */
+  var lb=document.getElementById('lb'),li=document.getElementById('lbImg'),lc=document.getElementById('lbCap'),ln=document.getElementById('lbNo'),items=[],map={},idx=0;
+  document.querySelectorAll('[data-lb]').forEach(function(b){var s=b.dataset.lb;if(!(s in map)){map[s]=items.length;items.push({src:s,cap:b.dataset.cap||''})}
+    b.addEventListener('click',function(){show(map[s]);lb.showModal?lb.showModal():lb.setAttribute('open','')})});
+  function show(i){idx=(i+items.length)%items.length;li.src=items[idx].src;li.alt=items[idx].cap;lc.textContent=items[idx].cap;ln.textContent=(idx+1)+' / '+items.length}
+  function close(){lb.close?lb.close():lb.removeAttribute('open')}
+  document.getElementById('lbClose').onclick=close;document.getElementById('lbPrev').onclick=function(){show(idx-1)};document.getElementById('lbNext').onclick=function(){show(idx+1)};
+  lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('mid'))close()});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(idx-1);if(e.key==='ArrowRight')show(idx+1)});
+});
+</script>
+</body>
+</html>
