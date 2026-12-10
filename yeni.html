@@ -193,7 +193,9 @@ section{scroll-margin-top:80px}
 .cert small{margin-bottom:12px!important}
 
 /* path + stack */
-.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:start}
+.split{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--gap);align-items:stretch}
+.stk{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.stk .sg h4{margin:0 0 10px!important}
 @media (max-width:980px){.split{grid-template-columns:minmax(0,1fr)}}
 .tl{list-style:none;margin:0;padding:0}
 .tl li{position:relative;padding:0 0 22px 26px}
@@ -419,12 +421,12 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       </ul>
     </div>
     <div class="card stk rv" style="--d:.08s">
-      <h4><span class="en">Vision</span><span class="tr">Görüntü</span></h4><div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">ViT</span><span class="chip">OCR</span></div>
-      <h4><span class="en">AI &amp; data</span><span class="tr">YZ &amp; veri</span></h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Pandas</span></div>
-      <h4>NLP &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">Sentence-Transformers</span><span class="chip">pgvector</span></div>
-      <h4>Web</h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span></div>
-      <h4><span class="en">Data &amp; infra</span><span class="tr">Veri &amp; altyapı</span></h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Triton</span><span class="chip">Azure</span><span class="chip">RabbitMQ</span></div>
-      <h4><span class="en">Mobile &amp; languages</span><span class="tr">Mobil &amp; diller</span></h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip"><span class="en">English B2+</span><span class="tr">İngilizce B2+</span></span></div>
+      <div class="sg"><h4><span class="en">Vision</span><span class="tr">Görüntü</span></h4><div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLO</span><span class="chip">ViT</span><span class="chip">OCR</span></div></div>
+      <div class="sg"><h4><span class="en">AI &amp; data</span><span class="tr">YZ &amp; veri</span></h4><div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">scikit-learn</span><span class="chip">XGBoost</span><span class="chip">Pandas</span></div></div>
+      <div class="sg"><h4>NLP &amp; LLM</h4><div class="chips"><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">Sentence-Transformers</span><span class="chip">pgvector</span></div></div>
+      <div class="sg"><h4>Web</h4><div class="chips"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Tailwind</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span></div></div>
+      <div class="sg"><h4><span class="en">Data &amp; infra</span><span class="tr">Veri &amp; altyapı</span></h4><div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">Triton</span><span class="chip">Azure</span><span class="chip">RabbitMQ</span></div></div>
+      <div class="sg"><h4><span class="en">Mobile &amp; languages</span><span class="tr">Mobil &amp; diller</span></h4><div class="chips"><span class="chip">Flutter</span><span class="chip">Python</span><span class="chip">TypeScript</span><span class="chip">SQL</span><span class="chip"><span class="en">English B2+</span><span class="tr">İngilizce B2+</span></span></div></div>
     </div>
   </div>
 </section>
