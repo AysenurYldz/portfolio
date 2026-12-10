@@ -130,8 +130,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .hero .eq{flex:1;overflow:hidden;color:var(--mute);letter-spacing:.12em}
 .hero .low{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr);gap:1.25rem;margin-top:1.5rem;align-items:end}
 .hero .por{aspect-ratio:4/5;max-width:13rem;overflow:hidden;background:var(--gray)}
-.hero .por img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .8s,transform 1.2s var(--ease)}
-.hero .por:hover img{filter:none;transform:scale(1.04)}
+.hero .por img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.hero .por:hover img{transform:scale(1.04)}
 .hero .intro{font-size:1.25rem;line-height:1.35;letter-spacing:-.01em;max-width:38rem}
 .hero .facts{list-style:none;margin:0;padding:0;justify-self:end;text-align:right}
 .hero .facts li{padding:.15rem 0}
@@ -151,15 +151,15 @@ section{position:relative}
 @media (max-width:767px){.sh{grid-template-columns:minmax(0,1fr)}.sh .r{text-align:left;padding-bottom:0}}
 
 /* index wall */
-.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem}
 .wall button{display:block;width:100%;text-align:left;transition:opacity .4s}
 .wall:hover button{opacity:.28}.wall button:hover{opacity:1}
 .wall .im{aspect-ratio:4/5;overflow:hidden;background:var(--gray)}
 .wall .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .wall button:hover .im img{transform:scale(1.06)}
 .wall .cap{display:flex;justify-content:space-between;gap:.5rem;margin-top:.45rem}
-@media (max-width:991px){.wall{grid-template-columns:repeat(4,1fr)}}
-@media (max-width:600px){.wall{grid-template-columns:repeat(2,1fr);gap:.8rem}}
+@media (max-width:991px){.wall{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:600px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}}
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.5rem}
@@ -247,9 +247,9 @@ section{position:relative}
 .certs{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5rem 1.25rem}
 .certs button{display:block;width:100%;text-align:left}
 .certs .im{aspect-ratio:1.414/1;overflow:hidden;background:var(--gray);display:grid;place-items:center}
-.certs .im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s,transform 1.2s var(--ease)}
+.certs .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .certs .im.tall img{object-fit:contain;background:#fff}
-.certs button:hover img{filter:none;transform:scale(1.03)}
+.certs button:hover img{transform:scale(1.03)}
 .certs .cap{display:grid;grid-template-columns:auto 1fr;gap:.2rem .75rem;margin-top:.6rem}
 .certs .cap b{font-weight:600;font-size:.9375rem;letter-spacing:-.01em;line-height:1.25}
 .certs .cap .mute{grid-column:2}
@@ -635,11 +635,13 @@ dialog.lb button{font-family:var(--text);font-weight:600;font-size:.6875rem;lett
   var ld=document.getElementById('loader'),pct=document.getElementById('pct'),done=false;
   function finish(){if(done)return;done=true;pct.textContent='100';ld.classList.add('out');
     setTimeout(function(){ld.style.display='none'},1100);
+    root.classList.add('ready');document.dispatchEvent(new Event('ay:ready'));
     document.querySelectorAll('.hero .ln').forEach(function(e,i){setTimeout(function(){e.classList.add('in')},150+i*120)})}
-  if(reduce||store('ay-seen')){finish()}else{
+  function visited(v){try{if(v)sessionStorage.setItem('ay-seen','1');return sessionStorage.getItem('ay-seen')}catch(e){return null}}
+  if(reduce||visited()){finish()}else{
     var s=performance.now(),D=1300;
     (function step(n){var p=Math.min(1,(n-s)/D);pct.textContent=String(Math.round(p*100)).padStart(3,'0');
-      if(p<1)requestAnimationFrame(step);else{store('ay-seen','1');finish()}})(s);
+      if(p<1)requestAnimationFrame(step);else{visited(1);finish()}})(s);
     setTimeout(finish,3000)}
 
   /* menu */
@@ -655,7 +657,7 @@ dialog.lb button{font-family:var(--text);font-weight:600;font-size:.6875rem;lett
   /* smooth scroll */
   var lenis=null;
   window.addEventListener('load',function(){
-    if(reduce||!window.Lenis)return;
+    if(reduce||!window.Lenis||window.__anim)return;
     lenis=new Lenis({lerp:.1});
     (function raf(n){lenis.raf(n);requestAnimationFrame(raf)})(performance.now());
     document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
