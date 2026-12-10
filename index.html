@@ -146,7 +146,7 @@ section{position:relative}
 .sec{padding-top:8rem}
 @media (max-width:767px){.sec{padding-top:5rem}}
 .sh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem;border-bottom:1px solid var(--ink);padding-bottom:.75rem;margin-bottom:2.25rem}
-.sh h2{margin:0;font-size:clamp(3.4rem,10.5vw,10rem)}
+.sh h2{margin:0;font-size:clamp(2.6rem,10.5vw,10rem);overflow-wrap:anywhere}
 .sh .r{text-align:right;padding-bottom:.4rem}
 @media (max-width:767px){.sh{grid-template-columns:minmax(0,1fr)}.sh .r{text-align:left;padding-bottom:0}}
 
@@ -212,14 +212,15 @@ section{position:relative}
 
 /* awards: diptych cards */
 .cases{display:flex;flex-direction:column;gap:6rem}
-.case .pair{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.case .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem}
 .case .pair .im{aspect-ratio:4/3;overflow:hidden;background:var(--gray)}
 .case .pair img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
 .case:hover .pair img{transform:scale(1.035)}
 .case .pair button{display:block;width:100%;height:100%}
-.case .typo{aspect-ratio:4/3;background:var(--inv-bg);color:var(--inv-ink);display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem}
+.case .typo{overflow:hidden;min-width:0;aspect-ratio:4/3;background:var(--inv-bg);color:var(--inv-ink);display:flex;flex-direction:column;justify-content:space-between;padding:1.25rem}
 .case .typo .d{font-size:clamp(2.6rem,11vw,10rem)}
-.case .typo .d.sm{font-size:clamp(1.7rem,7vw,6.5rem)}
+.case .typo .d.sm{font-size:clamp(1.25rem,7vw,6.5rem);overflow-wrap:anywhere}
+@media (max-width:480px){.case .pair{gap:.6rem}.case .typo{padding:.7rem}.case .typo .lbl{font-size:.5625rem}}
 .case .head{display:grid;grid-template-columns:3.5rem minmax(0,1fr) minmax(0,30rem);gap:1rem;margin-top:1.1rem}
 .case .head h3{margin:0;font-size:clamp(2rem,3.9vw,3.625rem)}
 .case .head p{margin:.2rem 0 0}
@@ -265,7 +266,7 @@ section{position:relative}
 /* contact */
 .contact{padding-top:9rem;padding-bottom:calc(var(--foot) + 2rem)}
 .contact .big{display:block;font-size:clamp(4rem,16vw,15rem);margin:0 -.02em}
-.contact .mail{display:inline-block;font-size:clamp(1.4rem,3.6vw,3.625rem);font-weight:500;letter-spacing:-.04em;border-bottom:2px solid currentColor;margin-top:1.5rem;word-break:break-all}
+.contact .mail{display:inline-block;font-size:clamp(1rem,5.2vw,3.625rem);font-weight:500;letter-spacing:-.04em;border-bottom:2px solid currentColor;margin-top:1.5rem;overflow-wrap:anywhere}
 .contact .links{display:flex;flex-wrap:wrap;gap:.75rem 2rem;margin-top:2rem}
 .contact .links a{border-bottom:1px solid var(--line)}
 .contact .links a:hover{border-color:currentColor}
@@ -492,7 +493,7 @@ dialog.lb button{font-family:var(--text);font-weight:600;font-size:.6875rem;lett
     </article>
     <article class="case rv">
       <div class="pair">
-        <div class="typo"><span class="lbl">Koç <span class="sep">//</span> Aygaz <span class="sep">//</span> <span lang="tr">Yönderle</span></span><span class="d">W-energy</span></div>
+        <div class="typo"><span class="lbl">Koç <span class="sep">//</span> Aygaz <span class="sep">//</span> <span lang="tr">Yönderle</span></span><span class="d sm">W-energy</span></div>
         <div class="im"><button type="button" data-lb="assets/foto/wenergy-oturum.webp" data-cap="W-energy // Mentor &amp; mentee sessions" data-cursor="View|Bak"><img loading="lazy" src="assets/foto/wenergy-oturum.webp" alt="Online W-energy mentoring session; other participants are blurred"></button></div>
       </div>
       <div class="head">
