@@ -144,6 +144,11 @@ section{scroll-margin-top:80px}
 
 /* awards */
 .award{padding:0;display:flex;flex-direction:column}
+.work{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr)}
+.work .launch{grid-column:1;grid-row:1/span 3}
+.work .launch .slides{aspect-ratio:auto;flex:1;min-height:340px}
+@media (max-width:980px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}.work .launch{grid-column:1/-1;grid-row:auto}.work .launch .slides{flex:none;aspect-ratio:16/9}}
+@media (max-width:560px){.work{grid-template-columns:minmax(0,1fr)}}
 .award .slides{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card2)}
 .award .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity 1s,transform 5s linear}
 .award .slides img.on{opacity:1;transform:scale(1)}
@@ -313,9 +318,9 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
 <!-- WORK -->
 <section class="sec" id="work">
   <div class="sh rv"><div><h2><span class="en">What I build at work</span><span class="tr">İş yerinde geliştirdiklerim</span></h2><p><span class="en">Live systems for public- and private-sector clients; I develop every layer myself. Client names are shared only for public launches.</span><span class="tr">Kamu ve özel sektör müşterileri için yayında olan sistemler; tüm katmanları kendim geliştiriyorum. Müşteri adlarını yalnız kamuya açık lansmanlarda paylaşıyorum.</span></p></div><span class="n">07</span></div>
-  <div class="g3">
-    <article class="card award lift rv" style="grid-column:1/-1">
-      <div class="slides" data-slides style="aspect-ratio:16/7"><span class="badge"><span class="en">Public launch</span><span class="tr">Lansman</span></span>
+  <div class="g3 work">
+    <article class="card award lift rv launch">
+      <div class="slides" data-slides><span class="badge"><span class="en">Public launch</span><span class="tr">Lansman</span></span>
         <img class="on" src="assets/foto/gursu-lansman-ekip.webp" alt="Development team at the launch" style="object-position:50% 60%"><img src="assets/foto/gursu-lansman-salon.webp" alt="Launch event hall" loading="lazy" style="object-position:50% 45%"></div>
       <div class="body"><span class="meta"><span lang="tr">Gürsu Belediyesi</span> · <span lang="tr">Gelenek ve Gelecek Gürsu'da Buluşuyor</span></span><h3><span class="en">Municipal digital services launch</span><span class="tr">Belediye dijital hizmetler lansmanı</span></h3><p><span class="en">Public launch of the municipality's digital services and single mobile application, built on the Biryerden smart-municipality platform. I took part in the development team that delivered the web and mobile layers.</span><span class="tr">Biryerden akıllı belediyecilik platformu üzerinde geliştirilen belediye dijital hizmetlerinin ve tek mobil uygulamanın kamuya tanıtıldığı lansman. Web ve mobil katmanları geliştiren ekipte yer aldım.</span></p></div>
     </article>
