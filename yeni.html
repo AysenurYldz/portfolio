@@ -160,6 +160,15 @@ section{scroll-margin-top:80px}
 .award .dots i.on{background:#fff;width:16px;border-radius:4px}
 .award .body{padding:20px 22px 22px}
 .award .meta{font-size:13px;font-weight:700;color:var(--acc)}
+.aw5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--gap)}
+.aw5 .award .slides{aspect-ratio:4/5}
+.aw5 .award .body{padding:16px 16px 18px}
+.aw5 .award h3{font-size:16px}
+.aw5 .award p{font-size:13.5px;margin:0}
+.aw5 .award .badge{top:10px;left:10px;font-size:11.5px;padding:6px 10px}
+@media (max-width:1100px){.aw5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.aw5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.aw5{grid-template-columns:minmax(0,1fr)}.aw5 .award .slides{aspect-ratio:4/3}}
 
 /* projects */
 .proj{display:flex;flex-direction:column;min-height:200px}
@@ -270,8 +279,8 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       <img class="on" src="assets/foto/teknofest22-sahne.webp" alt="Ayşenur Yıldız presenting at the Teknofest 2022 final" style="object-position:34% 58%" data-en="Teknofest 2022 · Finalist" data-tr="Teknofest 2022 · Finalist">
       <img src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the Teknofest 2023 third-place trophy" style="object-position:50% 85%" data-en="Teknofest 2023 · 3rd place" data-tr="Teknofest 2023 · Türkiye 3.'sü">
       <img src="assets/foto/erasmus-stant.webp" alt="Ayşenur Yıldız at the Erasmus+ AI-UP course" style="object-position:28% 50%" data-en="Erasmus+ AI-UP · Hungary" data-tr="Erasmus+ AI-UP · Macaristan">
-      <img src="assets/foto/wenergy-kare.webp" alt="W-energy innovation session" style="object-position:50% 30%" data-en="W-energy · Koç &amp; Aygaz" data-tr="W-energy · Koç ve Aygaz">
-      <span class="tag"><span class="cap">Teknofest 2022 · Finalist</span><span id="clock">--:--</span></span>
+      <img src="assets/foto/wenergy-inovasyon-odak.webp" alt="W-energy innovation session" style="object-position:50% 0%" data-en="W-energy · Koç &amp; Aygaz" data-tr="W-energy · Koç ve Aygaz">
+      <span class="tag"><span class="cap">Teknofest 2022 · Finalist</span></span>
     </div>
 
     <div class="card b-now rv" style="--d:.12s">
@@ -337,10 +346,10 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
 <!-- AWARDS -->
 <section class="sec" id="awards">
   <div class="sh rv"><div><h2><span class="en">Competitions &amp; programmes</span><span class="tr">Yarışmalar ve programlar</span></h2><p><span class="en">Teknofest twice, a TÜBİTAK-funded thesis, an Erasmus+ course and mentoring.</span><span class="tr">İki kez Teknofest, TÜBİTAK destekli bitirme tezi, Erasmus+ kursu ve mentorluk.</span></p></div><span class="n">05</span></div>
-  <div class="g2">
+  <div class="aw5">
     <article class="card award lift rv">
       <div class="slides" data-slides><span class="badge"><span class="en">3rd in Türkiye</span><span class="tr">Türkiye 3.'sü</span></span>
-        <img class="on" src="assets/foto/teknofest23-sahne.webp" alt="Award ceremony" style="object-position:70% 70%"><img src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the third-place trophy" loading="lazy" style="object-position:50% 72%"><img src="assets/foto/teknofest23-takim.webp" alt="ForesighTech team" loading="lazy"><img src="assets/foto/foresightech-pano.webp" alt="ForesighTech board" loading="lazy"><img src="assets/foto/teknofest23-subu.webp" alt="SUBÜ teams" loading="lazy" style="object-position:62% 40%"></div>
+        <img class="on" src="assets/foto/teknofest23-sahne.webp" alt="Award ceremony" style="object-position:70% 70%"><img src="assets/foto/teknofest23-kupa.webp" alt="Ayşenur Yıldız with the third-place trophy" loading="lazy" style="object-position:50% 72%"><img src="assets/foto/foresightech-pano.webp" alt="ForesighTech board" loading="lazy"><img src="assets/foto/teknofest23-subu.webp" alt="SUBÜ teams" loading="lazy" style="object-position:62% 40%"></div>
       <div class="body"><span class="meta">Teknofest 2023 · ForesighTech</span><h3><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></h3><p><span class="en">Team captain of ForesighTech. We developed a YOLO-based system that detects safe landing zones for UAVs in real time and distinguishes people, animals and ground vehicles in the landing area. I was responsible for training, optimising and improving the real-time performance of the YOLO model, and led project management.</span><span class="tr">ForesighTech takım kaptanı. İHA'lar için güvenli iniş alanlarını gerçek zamanlı tespit eden, iniş bölgesindeki insan, hayvan ve kara taşıtlarını ayırt eden YOLO tabanlı sistem geliştirdik. YOLO modelinin eğitimi, optimizasyonu ve gerçek zamanlı performansının iyileştirilmesinden sorumluydum; proje yönetimini yürüttüm.</span></p></div>
     </article>
     <article class="card award lift rv" style="--d:.08s">
@@ -356,8 +365,8 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       <div class="slides" data-slides><span class="badge">Erasmus+ · Youthpass</span><img class="on" src="assets/foto/erasmus-stant.webp" alt="Ayşenur Yıldız with the Turkish team at the intercultural evening" style="object-position:35% 45%"><img src="assets/foto/erasmus-grup.webp" alt="AI-UP participants from six countries" style="object-position:50% 60%" loading="lazy"><img src="assets/foto/erasmus-masa.webp" alt="Group work during a workshop" style="object-position:55% 55%" loading="lazy"><img src="assets/foto/erasmus-atolye.webp" alt="Outdoor workshop by Lake Balaton" style="object-position:50% 65%" loading="lazy"></div>
       <div class="body"><span class="meta">Fonyód, <span class="en">Lake Balaton</span><span class="tr">Balaton Gölü</span> · 2026</span><h3><span class="en">AI-UP training course</span><span class="tr">AI-UP eğitim kursu</span></h3><p><span class="en">Hands-on workshops on the use of AI in education, run in English with 24 participants from six countries: prompt design, generative AI tools, ethics, bias and data protection. Certified with Youthpass.</span><span class="tr">6 ülkeden 24 katılımcıyla İngilizce yürütülen, eğitimde yapay zekâ kullanımı üzerine uygulamalı atölyeler: prompt tasarımı, üretken YZ araçları, etik, önyargı ve veri koruma. Youthpass sertifikalı.</span></p></div>
     </article>
-    <article class="card award lift rv" style="grid-column:1/-1">
-      <div class="slides" data-slides style="aspect-ratio:16/8"><span class="badge">W-energy · 2023—2025</span><img class="on" src="assets/foto/wenergy-oturum.webp" alt="Mentor and mentee session"><img src="assets/foto/wenergy-girisim.webp" alt="Entrepreneurship stage session" loading="lazy"><img src="assets/foto/wenergy-inovasyon.webp" alt="Innovation methods session" loading="lazy"><img src="assets/foto/wenergy-temel.webp" alt="Basic entrepreneurship programme" loading="lazy"><img src="assets/foto/wenergy-mentorluk.webp" alt="Technology and innovation mentoring programme" loading="lazy"></div>
+    <article class="card award lift rv" style="--d:.16s">
+      <div class="slides" data-slides><span class="badge">W-energy · 2023—2025</span><img class="on" src="assets/foto/wenergy-oturum-odak.webp" style="object-position:50% 0%" alt="Mentor and mentee session"><img src="assets/foto/wenergy-girisim-odak.webp" style="object-position:50% 0%" alt="Entrepreneurship stage session" loading="lazy"><img src="assets/foto/wenergy-inovasyon-odak.webp" style="object-position:50% 0%" alt="Innovation methods session" loading="lazy"><img src="assets/foto/wenergy-temel-odak.webp" style="object-position:50% 0%" alt="Basic entrepreneurship programme" loading="lazy"><img src="assets/foto/wenergy-mentorluk-odak.webp" style="object-position:50% 0%" alt="Technology and innovation mentoring programme" loading="lazy"></div>
       <div class="body"><span class="meta">Koç · Aygaz · <span lang="tr">Yönderle</span></span><h3><span class="en">Entrepreneurship &amp; mentoring</span><span class="tr">Girişimcilik ve mentorluk</span></h3><p><span class="en">Completed the 40-hour W-energy for Innovation programme (2023), then returned to W-energy for Future as a mentor for young women in tech (2025).</span><span class="tr">40 saatlik W-energy for Innovation programını tamamladım (2023); ardından W-energy for Future'da teknolojideki genç kadınlara mentor oldum (2025).</span></p></div>
     </article>
   </div>
@@ -453,7 +462,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.getElementById('themeBtn').onclick=function(){var d=R.getAttribute('data-theme')==='dark'||(!R.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);
     var n=d?'light':'dark';R.setAttribute('data-theme',n);st('ay-theme',n)};
 
-  var clk=document.getElementById('clock');function tick(){try{clk.textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Istanbul'}).format(new Date())}catch(e){}}tick();setInterval(tick,15000);
+  
 
   /* rotating words */
   var rw=[].slice.call(document.querySelectorAll('#rot > span')),ri=0;
