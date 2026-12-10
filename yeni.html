@@ -102,7 +102,7 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .b-award::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,transparent 30%,rgba(10,12,15,.82))}
 .b-award .in{position:absolute;inset:auto 18px 16px 18px}
 .b-award .big{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1}
-.b-stack{grid-column:span 2;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--sky)}
+.b-stack{grid-column:1/-1;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:var(--sky)}
 .mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
 .mq .t{display:flex;gap:8px;width:max-content;animation:mq 38s linear infinite}
 .mq .t.rev{animation-direction:reverse;animation-duration:44s}
@@ -113,8 +113,8 @@ a:hover .arrow,button:hover .arrow{transform:translate(3px,-3px)}
 .b-social a{display:flex;flex-direction:column;justify-content:space-between;padding:12px;border-radius:18px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:700;transition:background .3s,transform .3s}
 .b-social a:hover{background:var(--acc-soft);transform:translateY(-2px)}
 .b-social svg{width:20px;height:20px}
-@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.b-photo{grid-row:span 2}}
-@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-intro,.b-stack{grid-column:auto}.b-photo{height:420px}}
+@media (max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.b-intro{grid-column:auto}}
 
 /* sections */
 section{scroll-margin-top:80px}
@@ -258,28 +258,17 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
         <a class="btn alt" href="#contact"><span class="en">Contact</span><span class="tr">İletişim</span></a>
       </div>
     </div>
-
-    <button type="button" class="card b-photo rv" style="--d:.06s" data-lb="assets/foto/teknofest22-tek.webp" data-cap="Teknofest 2022" aria-label="Photo">
-      <img src="assets/foto/teknofest22-tek.webp" alt="Ayşenur Yıldız at Teknofest" style="object-position:36% 50%">
-      <span class="tag"><span>Bursa, Türkiye</span><span id="clock">--:--</span></span>
-    </button>
-
     <div class="card b-now rv" style="--d:.12s">
       <div class="k"><span class="en">Right now</span><span class="tr">Şu an</span></div>
       <strong><span class="en">Team lead, AI &amp; full stack</span><span class="tr">Ekip lideri, YZ &amp; full stack</span></strong>
       <span class="s">Birsav Bilişim · <span class="en">since Dec 2025</span><span class="tr">Ara 2025'ten beri</span></span>
+      <span class="s">Bursa, Türkiye · <b id="clock">--:--</b></span>
     </div>
 
     <button type="button" class="card b-award rv" style="--d:.18s" data-lb="assets/foto/teknofest23-sahne.webp" data-cap="Teknofest 2023 — AI in Transportation, 3rd place">
       <img src="assets/foto/teknofest23-sahne.webp" alt="Teknofest 2023 award ceremony" style="object-position:70% 70%">
       <span class="in"><span class="big">3.</span><br><b>Teknofest 2023</b><br><small><span class="en">AI in Transportation</span><span class="tr">Ulaşımda Yapay Zekâ</span></small></span>
     </button>
-
-    <div class="card b-stack rv" style="--d:.1s">
-      <div class="k"><span class="en">Daily toolbox</span><span class="tr">Günlük araçlarım</span></div>
-      <div class="mq"><div class="t"><span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">Vision Transformer</span><span class="chip">OCR</span><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">pgvector</span></div></div>
-      <div class="mq"><div class="t rev"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">NVIDIA Triton</span><span class="chip">Flutter</span></div></div>
-    </div>
 
     <div class="card b-edu rv" style="--d:.16s">
       <div class="k"><span class="en">M.Sc. · thesis stage</span><span class="tr">Yüksek lisans · tez aşaması</span></div>
@@ -292,6 +281,11 @@ dialog.lb img{max-width:100%;max-height:100%;margin:auto;object-fit:contain;bord
       <a href="https://linkedin.com/in/aysenuryildizz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
       <a href="https://medium.com/@AysenurYldz" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 12a6.75 6.75 0 1 1-13.5 0 6.75 6.75 0 0 1 13.5 0zm7.4 0c0 3.5-1.5 6.4-3.4 6.4S14.2 15.5 14.2 12s1.5-6.4 3.3-6.4 3.4 2.9 3.4 6.4zM24 12c0 3.1-.5 5.7-1.2 5.7s-1.2-2.6-1.2-5.7.6-5.7 1.2-5.7S24 8.9 24 12z"/></svg>Medium</a>
       <a href="mailto:aysenur.yildiz.2905@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>E-mail</a>
+    </div>
+    <div class="card b-stack rv" style="--d:.1s">
+      <div class="k"><span class="en">Daily toolbox</span><span class="tr">Günlük araçlarım</span></div>
+      <div class="mq"><div class="t"><span class="chip">PyTorch</span><span class="chip">YOLO</span><span class="chip">OpenCV</span><span class="chip">TensorFlow</span><span class="chip">Vision Transformer</span><span class="chip">OCR</span><span class="chip">Claude API</span><span class="chip">Gemini API</span><span class="chip">pgvector</span></div></div>
+      <div class="mq"><div class="t rev"><span class="chip">Next.js</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">NestJS</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">NVIDIA Triton</span><span class="chip">Flutter</span></div></div>
     </div>
   </div>
 </section>
